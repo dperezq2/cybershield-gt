@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultoría en ciberseguridad en Guatemala. Protege tu empresa con soluciones de seguridad digital expertas.">
+    <meta property="og:title" content="CyberShield GT - Consultoría en Ciberseguridad">
+    <meta property="og:description" content="Protege tu negocio en el entorno digital.">
+    <meta property="og:image" content="https://cybershieldgt.com/og-image.jpg">
+    <meta property="og:url" content="https://cybershieldgt.com">
+    <title>CyberShield GT | Consultoría en Ciberseguridad en Guatemala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#2563eb',
+                    },
+                }
+            },
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            position: relative;
+        }
+        .section-gradient {
+            background: linear-gradient(to bottom, #e0f2fe 0%, #f3f4f6 100%);
+        }
+        .dark .section-gradient {
+            background: linear-gradient(to bottom, #1f2937 0%, #374151 100%);
+        }
+        .texture-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/circuit-board.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-opacity: 0.1;
+            position: relative;
+        }
+        .dark .texture-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/dark-circuit.png');
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .btn-scale {
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-scale:hover {
+            transform: scale(1.05);
+        }
+        .error {
+            border-color: #ef4444;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+        }
+        body {
+            background-color: #f0f5ff; /* Tinted background for light mode */
+        }
+        .dark body {
+            background-color: #1e293b; /* Tinted background for dark mode */
+        }
+        .dark .bg-gray-50 {
+            background-color: #1e293b;
+        }
+        .dark .bg-white {
+            background: linear-gradient(to bottom, #1f2937 0%, #374151 100%);
+        }
+        .dark .text-gray-900 {
+            color: #e5e7eb;
+        }
+        .dark .text-gray-600 {
+            color: #9ca3af;
+        }
+        .dark .text-blue-600 {
+            color: #60a5fa;
+        }
+        .dark .bg-blue-600 {
+            background-color: #2563eb;
+        }
+        .dark .text-blue-100 {
+            color: #bfdbfe;
+        }
+        .dark .bg-gray-800 {
+            background-color: #4b5563;
+        }
+        .dark .text-gray-400 {
+            color: #d1d5db;
+        }
+        .dark .border-gray-200 {
+            border-color: #4b5563;
+        }
+        .dark .bg-blue-100 {
+            background-color: #1e40af;
+        }
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="font-sans transition-colors duration-300">
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-800 p-2 rounded-full hover:bg-gray-700 dark:hover:bg-gray-300 transition" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-shield-alt text-blue-600 dark:text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900 dark:text-gray-100">CyberShield <span class="text-blue-600 dark:text-blue-400">GT</span></span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#inicio" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Inicio</a>
+                    <a href="#servicios" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Servicios</a>
+                    <a href="#nosotros" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Nosotros</a>
+                    <a href="#clientes" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Clientes</a>
+                    <a href="#contacto" class="bg-blue-600 text-white px-4 py-2 rounded-md font-medium hover:bg-blue-700 dark:hover:bg-blue-500 transition btn-scale">Contacto</a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none" aria-label="Open main menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Inicio</a>
+                <a href="#servicios" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Servicios</a>
+                <a href="#nosotros" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Nosotros</a>
+                <a href="#clientes" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Clientes</a>
+                <a href="#contacto" class="block px-3 py-2 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 dark:hover:bg-blue-500">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="gradient-bg text-white pt-32 pb-20 px-4 sm:px-6 lg:px-8" data-aos="fade-up">
+        <div id="particles-js"></div>
+        <div class="max-w-7xl mx-auto hero-content">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Protege tu negocio en el mundo digital</h1>
+                    <p class="text-xl mb-8 text-gray-100">Expertos en ciberseguridad en Guatemala ayudando a empresas a proteger sus activos digitales contra amenazas cibernéticas.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#contacto" class="bg-white text-blue-600 px-6 py-3 rounded-md font-bold text-center hover:bg-gray-100 dark:hover:bg-gray-200 transition btn-scale glow">Solicitar Consultoría</a>
+                        <a href="#servicios" class="border-2 border-white text-white px-6 py-3 rounded-md font-bold text-center hover:bg-white hover:text-blue-600 dark:hover:text-blue-700 transition btn-scale">Nuestros Servicios</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Ciberseguridad" class="rounded-lg shadow-xl floating max-w-full h-auto" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section-gradient py-12" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-600 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">+85%</div>
+                    <p class="text-gray-600 dark:text-gray-400">de empresas en Guatemala no están preparadas para un ciberataque</p>
+                </div>
+                <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-600 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">3.5M</div>
+                    <p class="text-gray-600 dark:text-gray-400">de dólares es el costo promedio de una violación de datos</p>
+                </div>
+                <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-600 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">24/7</div>
+                    <p class="text-gray-600 dark:text-gray-400">monitoreo y protección contra amenazas cibernéticas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 texture-bg" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4" data-aos="fade-up">Nuestros Servicios de Ciberseguridad</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Soluciones personalizadas para proteger tu empresa en el entorno digital actual</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-search text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Auditoría de Seguridad</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Evaluación exhaustiva de tus sistemas para identificar vulnerabilidades y riesgos potenciales.</p>
+                    <ul class="text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Análisis de vulnerabilidades</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Pruebas de penetración</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Reporte detallado</li>
+                    </ul>
+                    <a href="#contacto" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-lock text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Protección de Datos</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Implementación de medidas para garantizar la confidencialidad e integridad de tu información.</p>
+                    <ul class="text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Cumplimiento RGPD</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Encriptación de datos</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Políticas de seguridad</li>
+                    </ul>
+                    <a href="#contacto" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-desktop text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Seguridad de Redes</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Protección de tu infraestructura de red contra intrusiones y ataques externos.</p>
+                    <ul class="text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Firewalls avanzados</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Detección de intrusos</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Monitoreo 24/7</li>
+                    </ul>
+                    <a href="#contacto" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-user-shield text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Concientización</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Capacitación a tu personal para identificar y prevenir amenazas de seguridad.</p>
+                    <ul class="text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Simulaciones de phishing</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Talleres prácticos</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Material educativo</li>
+                    </ul>
+                    <a href="#contacto" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-mobile-alt text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Seguridad Móvil</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Protección de dispositivos móviles y aplicaciones contra amenazas específicas.</p>
+                    <ul class="text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Análisis de apps</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Protección BYOD</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Políticas MDM</li>
+                    </ul>
+                    <a href="#contacto" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-headset text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Soporte Continuo</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Asesoramiento permanente y respuesta rápida ante incidentes de seguridad.</p>
+                    <ul class="text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Respuesta a incidentes</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Actualizaciones periódicas</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 dark:text-blue-400 mr-2"></i> Soporte prioritario</li>
+                    </ul>
+                    <a href="#contacto" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-20 section-gradient" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Equipo de ciberseguridad" class="rounded-lg shadow-xl max-w-full h-auto" loading="lazy">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Expertos en Ciberseguridad en Guatemala</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">En CyberShield GT nos especializamos en proteger a las empresas guatemaltecas contra las crecientes amenazas cibernéticas. Nuestro equipo de expertos cuenta con más de 15 años de experiencia combinada en el campo de la seguridad informática.</p>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Nuestra Misión</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Empoderar a las organizaciones con soluciones de seguridad robustas y adaptadas a sus necesidades específicas, garantizando la protección de sus activos digitales y la continuidad de sus operaciones.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-certificate text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Certificaciones</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Equipo certificado en CISSP, CEH, CISM y otras credenciales de seguridad reconocidas internacionalmente.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-globe-americas text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Enfoque Local</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Soluciones adaptadas al contexto empresarial y legal de Guatemala, con conocimiento de las amenazas regionales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="clientes" class="py-20 section-gradient" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4" data-aos="fade-up">Lo que dicen nuestros clientes</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Empresas que confían en nuestra experiencia para proteger sus activos digitales</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 hover:shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Cliente" loading="lazy">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100">María Fernández</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Directora de TI, Empresa Financiera</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 italic">"CyberShield GT realizó una auditoría completa de nuestros sistemas y nos ayudó a implementar medidas de seguridad que cumplen con los estándares internacionales. Su equipo es altamente profesional y conocedor."</p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 hover:shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Cliente" loading="lazy">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100">Juan Pérez</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Gerente General, Retail Nacional</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 italic">"Después de sufrir un intento de ransomware, contratamos a CyberShield GT para proteger nuestros sistemas. No solo resolvieron el problema inmediato, sino que implementaron una estrategia de seguridad a largo plazo para nuestra empresa."</p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 hover:shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente" loading="lazy">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100">Lucía Ramírez</h4>
+                            <p class="text-gray-600 dark:text-gray-400">CEO, Startup Tecnológica</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 italic">"Como startup, necesitábamos una solución de seguridad escalable y asequible. CyberShield GT nos proporcionó exactamente eso, con un enfoque práctico y resultados tangibles desde el primer mes."</p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 gradient-bg text-white" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-6" data-aos="fade-up">¿Listo para proteger tu negocio?</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto text-gray-100" data-aos="fade-up" data-aos-delay="100">No esperes a sufrir un ciberataque. Contáctanos hoy mismo para una evaluación gratuita de tus sistemas.</p>
+            <a href="#contacto" class="bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-gray-100 dark:hover:bg-gray-200 transition inline-block btn-scale glow" data-aos="fade-up" data-aos-delay="200">Solicitar Consulta Gratuita</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 section-gradient" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Contáctanos</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8">Estamos listos para ayudarte a fortalecer la seguridad de tu empresa. Completa el formulario y nos pondremos en contacto contigo a la brevedad.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-map-marker-alt text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Oficina Central</h4>
+                                <p class="text-gray-600 dark:text-gray-400">15 Calle 1-25, Zona 10, Ciudad de Guatemala</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-phone-alt text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Teléfono</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+502 1234 5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-envelope text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Correo Electrónico</h4>
+                                <p class="text-gray-600 dark:text-gray-400">info@cybershieldgt.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Horario de Atención</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Lunes a Viernes: 8:00 AM - 5:00 PM<br>Sábados: 9:00 AM - 12:00 PM</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-up" data-aos-delay="200">
+                    <form id="contactForm" class="bg-gray-50 dark:bg-gray-700 p-8 rounded-lg shadow-md">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Nombre Completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="name-error">
+                            <p id="name-error" class="error-message hidden">Por favor, ingresa tu nombre.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Correo Electrónico</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="email-error">
+                            <p id="email-error" class="error-message hidden">Por favor, ingresa un correo válido.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Teléfono</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" aria-describedby="phone-error">
+                            <p id="phone-error" class="error-message hidden">Por favor, ingresa un número de teléfono.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="company" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Empresa</label>
+                            <input type="text" id="company" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" aria-describedby="company-error">
+                            <p id="company-error" class="error-message hidden">Por favor, ingresa el nombre de la empresa.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="service" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Servicio de Interés</label>
+                            <select id="service" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" aria-describedby="service-error">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="auditoria">Auditoría de Seguridad</option>
+                                <option value="proteccion">Protección de Datos</option>
+                                <option value="redes">Seguridad de Redes</option>
+                                <option value="concientizacion">Concientización</option>
+                                <option value="movil">Seguridad Móvil</option>
+                                <option value="soporte">Soporte Continuo</option>
+                            </select>
+                            <p id="service-error" class="error-message hidden">Por favor, selecciona un servicio.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Mensaje</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="message-error"></textarea>
+                            <p id="message-error" class="error-message hidden">Por favor, ingresa un mensaje.</p>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-md font-bold hover:bg-blue-700 dark:hover:bg-blue-500 transition btn-scale glow">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-gray-800 text-white py-12" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-shield-alt text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">CyberShield <span class="text-blue-400">GT</span></span>
+                    </div>
+                    <p class="text-gray-400">Expertos en ciberseguridad en Guatemala, protegiendo el presente y futuro digital de tu empresa.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-100">Servicios</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Auditoría de Seguridad</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Protección de Datos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Seguridad de Redes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Capacitación</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-100">Enlaces Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition">Servicios</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-white transition">Nosotros</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-100">Síguenos</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-medium mb-2 text-gray-100">Suscríbete a nuestro boletín</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Tu correo" class="px-4 py-2 rounded-l-md bg-gray-800 dark:bg-gray-700 text-white focus:outline-none w-full">
+                            <button class="bg-blue-600 px-4 py-2 rounded-r-md hover:bg-blue-700 dark:hover:bg-blue-500 transition">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 dark:border-gray-600 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2025 CyberShield GT. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Términos de Servicio</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/50212345678" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition btn-scale z-50" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp text-xl"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 bg-blue-600 dark:bg-blue-500 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 dark:hover:bg-blue-400 transition hidden btn-scale z-50" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Particles.js initialization for Hero section
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle', stroke: { width: 0, color: '#000000' } },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { grab: { distance: 200, line_linked: { opacity: 0.3 } }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar shadow on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            navbar.classList.toggle('shadow-lg', window.scrollY > 10);
+            document.getElementById('back-to-top').classList.toggle('hidden', window.scrollY < 300);
+        });
+
+        // Back to top
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            ['name', 'email', 'phone', 'company', 'service', 'message'].forEach(field => {
+                const input = document.getElementById(field);
+                const error = document.getElementById(`${field}-error`);
+                if (!input.value.trim()) {
+                    input.classList.add('error');
+                    error.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                    error.classList.add('hidden');
+                }
+            });
+            if (isValid) {
+                alert('Gracias por tu mensaje. Nos pondremos en contacto contigo pronto.');
+                this.reset();
+            }
+        });
+
+        // Dark mode toggle
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            this.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+    </script>
+</body>
+</html>
